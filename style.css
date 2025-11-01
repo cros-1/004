@@ -1,0 +1,146 @@
+
+:root{
+  --bg:#f7f9ff; --card:#ffffff; --text:#0f1330; --muted:#5f6b86;
+  --text-override: ; /* optional user text color */
+  --primary:#1f4bff; --primary-2:#6e95ff; --ring:#00000014;
+  --radius: 18px;
+}
+[data-theme="dark"]{
+  --bg:#080c1b; --card:#0d1430; --text:#f3f6ff; --muted:#cbd4ff;
+  --primary:#6e95ff; --primary-2:#9fb6ff; --ring:#ffffff22;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:'Tajawal', system-ui, Arial;
+  background:
+    radial-gradient(950px 520px at -10% -10%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--bg), color-mix(in srgb, var(--bg) 85%, #fff 15%));
+  color: var(--text-override, var(--text));
+}
+
+.wrap{max-width:1200px; margin:0 auto; padding:18px}
+
+.header{
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:18px 20px; border-radius: var(--radius);
+  border:1px solid var(--ring);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 97%, #fff 3%), color-mix(in srgb, var(--card) 86%, #000 14%));
+  box-shadow:
+    0 24px 60px #00000018,
+    inset 0 1px #ffffff50,
+    inset 0 -1px #00000010;
+}
+
+.hero-waves{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+.hero-waves .w{
+  position:absolute; left:-10%; right:-10%; height:120px; filter: blur(6px) saturate(120%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 45%, transparent), transparent);
+  transform: skewY(-6deg) translateY(0);
+  animation: heroFloat 12s ease-in-out infinite alternate;
+  opacity:.45;
+}
+.hero-waves .w.w2{top:35%; animation-duration:15s; opacity:.35}
+.hero-waves .w.w3{top:65%; animation-duration:19s; opacity:.3}
+@keyframes heroFloat{from{transform:skewY(-6deg) translateY(0)} to{transform:skewY(-6deg) translateY(18px)}}
+
+.brand3d{
+  margin:8px 0;
+  font-size: clamp(28px, 5vw, 62px);
+  font-weight: 900; letter-spacing:.5px; line-height:1.05;
+  background: linear-gradient(135deg, var(--primary), #c6e0ff, #0033cc);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.35),
+    0 20px 46px color-mix(in srgb, var(--primary) 45%, #000 0%),
+    0 1px 0 #fff4;
+  animation: shine 4.5s ease-in-out infinite;
+}
+@keyframes shine{0%{filter:brightness(1)} 50%{filter:brightness(1.8)} 100%{filter:brightness(1)}}
+
+.top-actions{display:flex; align-items:center; gap:10px; z-index:2}
+.switch{display:flex; align-items:center; gap:8px}
+.switch input{display:none}
+.switch .knob{
+  width:56px; height:32px; background:var(--card); border:1px solid var(--ring); border-radius:999px; position:relative;
+  box-shadow: inset 0 2px 8px #0002;
+}
+.switch .knob::after{
+  content:''; position:absolute; top:4px; left:4px; width:24px; height:24px; border-radius:50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #dbe6ff);
+  transition:.25s left ease; box-shadow:0 6px 14px #0003;
+}
+.switch input:checked + .knob::after{left:28px}
+
+.btn,.chip{
+  appearance:none; border:none; cursor:pointer;
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  color:#fff; font-weight:900; padding:12px 18px; border-radius: 16px;
+  box-shadow:
+    0 18px 40px color-mix(in srgb, var(--primary) 35%, #000 0%),
+    0 8px 0 0 color-mix(in srgb, var(--primary) 40%, #000 0%) inset,
+    0 1px 0 #ffffff55 inset;
+  transition: .25s transform ease, .25s box-shadow ease, .25s filter ease;
+}
+.btn:hover,.chip:hover{filter:saturate(1.08)}
+.btn:active,.chip:active{transform:translateY(1px); filter:saturate(.92)}
+.ghost{
+  background: var(--card); color: var(--text-override, var(--text));
+  border:1px solid var(--ring);
+  box-shadow: 0 10px 26px #0002, inset 0 1px #ffffff55;
+}
+
+.section{margin:20px 0}
+.card{
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, #fff 4%), color-mix(in srgb, var(--card) 83%, #000 17%));
+  border:1px solid var(--ring); border-radius: var(--radius);
+  padding:16px; box-shadow: 0 18px 44px #00000012;
+}
+.hidden{display:none!important}
+
+.grid{display:grid; gap:14px}
+.quick-grid{grid-template-columns:repeat(auto-fit, minmax(190px,1fr))}
+
+.quick-link{
+  display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--text-override, var(--text));
+  padding:16px; border-radius: 18px; border:1px solid var(--ring);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 92%, #fff 8%), color-mix(in srgb, var(--card) 78%, #000 22%));
+  box-shadow: 0 12px 28px #00000018, inset 0 1px #ffffff66;
+}
+.quick-icon{
+  width:44px; height:44px; display:grid; place-items:center; border-radius:50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #dbe6ff);
+  font-size:24px; box-shadow:0 10px 22px #0002, inset 0 1px #ffffff88;
+}
+.quick-label{font-weight:900}
+
+.honor-grid{grid-template-columns:repeat(auto-fit, minmax(280px,1fr))}
+.honor{
+  position:relative; padding:20px; border-radius: 20px; border:1px solid var(--ring);
+  background:
+    radial-gradient(600px 220px at -10% 0%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 40%),
+    linear-gradient(180deg, var(--card), color-mix(in srgb, var(--card) 80%, #000 20%));
+  box-shadow:0 14px 36px #00000018; overflow:hidden; text-align:center;
+}
+.honor .award{margin-bottom:10px}
+.honor .title{font-size:22px; font-weight:900; margin:4px 0}
+.honor .sub{color:var(--muted); font-size:13px}
+.honor .names{white-space:pre-line; line-height:1.8; margin-top:8px}
+
+/* Honor styles */
+.honor--panorama{ background:linear-gradient(90deg, #001a3f, var(--primary)); color:#fff; }
+.honor--grid{ background:linear-gradient(180deg, #f7f9ff, #edf4ff); border-style:dashed }
+[data-theme="dark"] .honor--grid{ background:linear-gradient(180deg, #0e1331, #0a0f28) }
+.honor--glass{ backdrop-filter: blur(10px); background: color-mix(in srgb, var(--card) 40%, #ffffff40); border:1px solid #ffffff44 }
+[data-theme="dark"] .honor--glass{ background: color-mix(in srgb, var(--card) 30%, #ffffff20) }
+.honor--neon{ color:#fff; text-shadow: 0 0 10px #00f, 0 0 22px #0ff; box-shadow: 0 0 30px #00e1ff44 }
+
+.ticker{overflow:hidden; white-space:nowrap}
+.ticker p{display:inline-block; padding-left:100%; animation:mar 22s linear infinite}
+@keyframes mar{0%{transform:translateX(0)} 100%{transform:translateX(-100%)}}
+
+.footer{opacity:.75; text-align:center; font-size:13px; margin:30px 0}
